@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details</title>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Retrieve the data from localStorage
+            let getData = localStorage.getItem('login');
+            
+            // Parse the JSON string
+            let userData;
+            try {
+                userData = JSON.parse(getData);
+            } catch (error) {
+                userData = null; // If JSON parsing fails, set userData to null
+            }
+
+            // Check if userData exists and has necessary properties
+            if (!userData || !userData.username || !userData.password || !userData.contact || !userData.email) {
+                // Redirect to login page if user data is not valid
+                // location.href = 'a.html';
+            } else {
+                // Populate the user details
+                document.getElementById('uname').innerHTML = userData.username;
+                document.getElementById('password').innerHTML = userData.password;
+                document.getElementById('contact').innerHTML = userData.contact;
+                document.getElementById('emailid').innerHTML = userData.email;
+            }
+        });
+
+        // Function to log the user out and clear localStorage
+        function onLogout() {
+            localStorage.removeItem('login'); // Clear user data from localStorage
+            location.href = 'a.html'; // Redirect to login page
+        }
+    </script>
+</head>
+
+<body>
+    <div style="font-family: Arial, sans-serif; padding: 20px;">
+        <h2>User Details</h2>
+        <p><strong>Username:</strong> <span id="uname">Abhishek Pandey</span></p>
+        <p><strong>Password:</strong> <span id="password">idwuh</span></p>
+        <p><strong>Contact:</strong> <span id="contact">92828282</span></p>
+        <p><strong>Email ID:</strong> <span id="emailid">abhishekpandey1999005@gmail.com</span></p>
+
+        <button type="button" onclick="onLogout()" style="padding: 10px 20px; background-color: #f44336; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Logout
+        </button>
+    </div>
+</body>
+
+</html>

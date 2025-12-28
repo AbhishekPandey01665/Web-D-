@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Home loan</title>
+    <script>
+        // Function to handle form submission
+        function submitForm(event) {
+            event.preventDefault(); // Prevent the form from reloading the page
+
+            // Get form values
+            let fullName = document.getElementById('name').value;
+            let email = document.getElementById('email').value;
+            let homeloan = document.getElementById('homeloan').value;
+            let loanAmount = document.getElementById('loan-amount').value;
+            let loanTenureinyear = document.getElementById('loanTenureinyear').value;
+            let AnnualIncome = document.getElementById('AnnualIncome').value;
+
+            // Create payload object with form data
+            let payload = {
+                fullName: fullName,
+                email: email,
+                homeloan: homeloan,
+                loanAmount: loanAmount,
+                loanTenureinyear: loanTenureinyear,
+                AnnualIncome:AnnualIncome
+            };
+
+            // Store form data in localStorage
+            localStorage.setItem('homeloan', JSON.stringify(payload));
+
+            // Output to console or redirect to another page
+            console.log('Form Submitted:', payload);
+
+            // Optional: Redirect to another page
+            location.href = 'homeloandetail.html';
+        }
+    </script>
+</head>
+
+<body
+    style="font-family: Arial, sans-serif; background-color: #f7f7f7; padding: 20px; display: flex; justify-content: center; align-items: center; height: 100vh;">
+
+    <div id="savings-accounts"
+        style="background-color: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); width: 400px;">
+        <div class="container" style="text-align: center;">
+            <h2 style="color: #4CAF50; margin-bottom: 20px;">Apply for Homeloan Loan</h2>
+
+            <form onsubmit="submitForm(event)">
+                <div style="margin-bottom: 15px;">
+                    <label for='name' style="font-weight: bold; display: block; margin-bottom: 5px;">Full Name</label>
+                    <input type='text' id='name' name='name' placeholder='Enter your full name' required
+                        style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label for='email' style="font-weight: bold; display: block; margin-bottom: 5px;">Email</label>
+                    <input type='email' id='email' name='email' placeholder='Enter your email' required
+                        style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label for='homeloan' style="font-weight: bold; display: block; margin-bottom: 5px;">Homeloan</label>
+                    <input type='number' id='homeloan' name='homeloan' placeholder='Enter your Homeloan' required
+                        style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label for='loan-amount' style="font-weight: bold; display: block; margin-bottom: 5px;">Loan Amount</label>
+                    <input type='number' id='loan-amount' name='loan-amount' placeholder='Enter desired loan amount'
+                        required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label for='loanTenureinyear'
+                        style="font-weight: bold; display: block; margin-bottom: 5px;">loanTenureinyear</label>
+                    <select id='loanTenureinyear' name='loanTenureinyear' required
+                        style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                        <option>select Tenure</option>
+                        <option value="5">5 Years</option>
+                        <option value="10">10 Years</option>
+                        <option value="15">15 Years</option>
+                        <option value="20">20 Years</option>
+                    </select>
+                </div>
+
+
+                <div style="margin-bottom: 20px;">
+                    <label for='Annual Income'
+                        style="font-weight: bold; display: block; margin-bottom: 5px;">Annual Income</label>
+                    <select id='AnnualIncome' name='AnnualIncome' required
+                        style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                        <option value=''>Select purpose</option>
+                        <option value='Home Renovation'>Home Renovation</option>
+                        <option value='Education'>Education</option>
+                        <option value='Medical Emergency'>Medical Emergency</option>
+                        <option value='Other'>Other</option>
+                    </select>
+                </div>
+
+                <button type='submit'
+                    style="width: 100%; padding: 12px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer;">
+                    Submit Application
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>

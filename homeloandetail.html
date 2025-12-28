@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homeloan</title>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let getData = localStorage.getItem('homeloan Details');
+            let userData = JSON.parse(getData);
+            console.log("getData", getData, userData);
+
+            document.getElementById('fullName').innerHTML = userData && userData != undefined ? userData.fullName : '';
+            document.getElementById('email').innerHTML = userData && userData != undefined ? userData.email : '';
+            document.getElementById('phoneNumber').innerHTML = userData && userData != undefined ? userData.email : '';
+            document.getElementById('loanAmount').innerHTML = userData && userData != undefined ? userData.loanAmount : '';
+            document.getElementById('loanTenure(in year').innerHTML = userData && userData != undefined ? userData.loanTenureinyear : '';
+            document.getElementById('Annual Income').innerHTML = userData && userData != undefined ? userData.AnnualIncome : '';
+            
+
+
+
+        })
+
+        function onLogout() {
+            localStorage.removeItem('login');
+            location.href = 'a.html'
+        }
+
+    </script>
+</head>
+
+<body>
+    Full Name : <span id="fullName"></span><br></br>
+    Email : <span id="email"></span><br></br>
+    PhoneNumber : <span id="phoneNumber"></span><br></br>
+    Loan Amount : <span id="LoanAmount"></span><br></br>
+    loanTenure(inyear) : <span id="loanTenureinyear"></span><br></br>
+    Annual Income : <span id="Annual Income"></span><br></br>
+    
+    
+
+
+
+    <button type="Logout" onclick="onLogout()">Logout</button>
+
+
+
+
+</body>
+
+</html>

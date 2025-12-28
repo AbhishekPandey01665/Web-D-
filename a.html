@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutual Funds, Banking Platform & Feedback</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container,
+        .login-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            margin: 20px auto;
+            width: 80%;
+        }
+
+        .login-container {
+            text-align: center;
+            width: 300px;
+        }
+
+        .login-container h2 {
+            margin-bottom: 20px;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .login-container button:hover {
+            background: #218838;
+        }
+
+        h1,
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        p {
+            text-align: justify;
+            line-height: 1.6;
+        }
+
+        ul {
+            line-height: 1.6;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        nav {
+            text-align: center;
+            margin: 20px;
+        }
+
+        nav button {
+            padding: 10px 20px;
+            margin: 5px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        nav button:hover {
+            background-color: #2980b9;
+        }
+
+        #mutual-funds-details,
+        #fixed-deposit-rates,
+        #savings-accounts,
+        #home-loans,
+        #personal-loans,
+        #educational-loans,
+        #about-investment,
+        #feedback-form {
+            display: none;
+        }
+
+        .fund {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #fff;
+            text-align: left;
+        }
+
+        .fund img {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+        }
+
+        .fund h2 {
+            color: #333;
+        }
+
+        .fund p {
+            color: #666;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .bank-logo {
+            width: 50px;
+            height: auto;
+        }
+
+        .info {
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .feedback-container {
+            width: 50%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button.submit {
+            width: 100%;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        button.submit:hover {
+            background-color: #2980b9;
+        }
+    </style>
+    <script>
+        function showPage(pageId) {
+            console.log(pageId);
+            
+            const pages = ["login-sharemarket", "mutual-funds-details", "fixed-deposit-rates", "savings-accounts", "personal-loans", "educational-loans", "about-investment", "feedback-form"];
+            pages.forEach(page => document.getElementById(page).style.display = "none");
+            document.getElementById(pageId).style.display = "block";
+
+        }
+        function onSavingAccountClick(data) {
+            location.href = 'usersavingacc.html'
+        }
+        function onHomeloanClick(data) {
+            location.href = 'homeloan.html'
+        }
+        function submitBtn() {
+
+            let uname = document.getElementById('username').value;
+            let password = document.getElementById('password').value;
+            let contact = document.getElementById('contact').value;
+            let emailId = document.getElementById('email').value;
+
+            let payloads = {
+                username: uname,
+                password: password,
+                contact: contact,
+                email: emailId
+            }
+
+
+            localStorage.setItem('login', JSON.stringify(payloads && payloads))
+            location.href = 'user_detail.html'
+            // return false 
+        }
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            let getData = localStorage.getItem('login');
+            let userData = JSON.parse(getData);
+            console.log("getData", getData, userData);
+            if (getData !== null && getData !== undefined) {
+                location.href = 'user_detail.html'
+            }
+        })
+    </script>
+</head>
+
+<body>
+    <nav>
+        <button onclick="showPage('login-sharemarket')">Login & Share Market</button>
+        <button onclick="showPage('mutual-funds-details')">Mutual Funds Details</button>
+        <button onclick="showPage('fixed-deposit-rates')">Fixed Deposit Rates</button>
+        <button onclick="onSavingAccountClick('savings-accounts')">Savings Account Info</button>
+        <button onclick="onHomeloanClick('home-loans')">Home Loans</button>
+        <button onclick="showPage('personal-loans')">Personal Loans</button>
+        <button onclick="showPage('educational-loans')">Educational Loans</button>
+        <button onclick="showPage('about-investment')">About Investment</button>
+        <button onclick="showPage('feedback-form')">Feedback</button>
+    </nav>
+
+    <!-- Page 1: Mutual Funds Login and Share Market Information -->
+    <div id="login-sharemarket">
+        <div class="login-container">
+            <h2>Mutual Funds Login</h2>
+            <div>
+                <input type="text" id="username" name="username" placeholder="Username" required>
+                <input type="password" id="password" name="password" placeholder="Password" required>
+                <input type="text" id="contact" name="contact" placeholder="Contact " required>
+                <input type="email" id="email" name="email" placeholder="Email" required>
+                <label for="remember">Remember Me</label>
+                <input type="checkbox" id="remember">
+                <button type="submit" onclick="submitBtn()">Login</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <h1>Understanding the Share Market</h1>
+            <img src="share-market-image.jpg" alt="Share Market Illustration" width="100" height="500">
+            <h2>What is the Share Market?</h2>
+            <p>The share market, also known as the stock market, is a platform where investors buy and sell shares of
+                publicly listed companies. It acts as a marketplace for companies to raise capital and for investors to
+                gain ownership in businesses.</p>
+            <h2>How Does the Share Market Work?</h2>
+            <ul>
+                <li>Companies issue shares to raise capital for growth and expansion.</li>
+                <li>Investors purchase these shares, becoming partial owners of the company.</li>
+                <li>Stock prices fluctuate based on demand, supply, company performance, and market conditions.</li>
+                <li>Traders can buy and sell shares to earn profits through capital appreciation and dividends.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Page 2: Mutual Funds Details -->
+    <div id="mutual-funds-details">
+        <div class="container">
+            <h1>Mutual Funds Details</h1>
+            <div class="fund">
+                <img src="img1.jpeg" alt="Fund 1">
+                <h2>Growth Equity Fund</h2>
+                <p>This fund focuses on investing in high-growth potential stocks, primarily in the technology and
+                    innovation sectors. It aims to provide long-term capital appreciation by targeting companies with
+                    strong earnings growth and market expansion potential.</p>
+            </div>
+            <div class="fund">
+                <img src="img2.jpeg" alt="Fund 2">
+                <h2>Balanced Fund</h2>
+                <p>The Balanced Fund is designed to provide a mix of equity and debt instruments, ensuring moderate risk
+                    with consistent returns.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Fixed Deposit Interest Rates -->
+    <div id="fixed-deposit-rates">
+        <div class="container">
+            <h1>Fixed Deposit Interest Rates (as of February 19, 2025)</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bank</th>
+                        <th>Logo</th>
+                        <th>Interest Rate (General Public)</th>
+                        <th>Interest Rate (Senior Citizens)</th>
+                        <th>Tenure</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ICICI Bank</td>
+                        <td><img src="icici.img" alt="ICICI Bank Logo" class="bank-logo"></td>
+                        <td>6.50%</td>
+                        <td>7.00%</td>
+                        <td>12 months - 60 months</td>
+                    </tr>
+                    <tr>
+                        <td>HDFC Bank</td>
+                        <td><img src="hdfc.img" alt="HDFC Bank Logo" class="bank-logo"></td>
+                        <td>6.25%</td>
+                        <td>6.75%</td>
+                        <td>6 months - 48 months</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Page 4: Savings Account Information -->
+    <div id="savings-accounts">
+        <div class="container">
+            <h4>Saving Account Information</h4>
+            <meta charset='UTF-8'>
+            <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+            <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+            <title>Saving Account Loan Application</title>
+            <div class='container'>
+                <h2>Apply for Saving Account Loan</h2>
+                <form>
+                    <label for='name'>Full Name</label>
+                    <input type='text' id='name' name='name' placeholder='Enter your full name' required>
+
+                    <label for='email'>Email</label>
+                    <input type='email' id='email' name='email' placeholder='Enter your email' required>
+
+                    <label for='account-number'>Saving Account Number</label>
+                    <input type='number' id='account-number' name='account-number'
+                        placeholder='Enter your saving account number' required>
+
+                    <label for='loan-amount'>Loan Amount</label>
+                    <input type='number' id='loan-amount' name='loan-amount' placeholder='Enter desired loan amount'
+                        required>
+
+                    <label for='loan-purpose'>Purpose of Loan</label>
+                    <select id='loan-purpose' name='loan-purpose' required>
+                        <option value='' disabled selected>Select purpose</option>
+                        <option value='Home Renovation'>Home Renovation</option>
+                        <option value='Education'>Education</option>
+                        <option value='Medical Emergency'>Medical Emergency</option>
+                        <option value='Other'>Other</option>
+                    </select>
+
+                    <label for='loanofInterest'>loanofInterest</label>
+                    <input id='loanofInterest' name='loanofInterest' placeholder='Enter desired loan Interest' required>
+
+                    <label for='Tenure'>Tenure</label>
+                    <input type="text" id='Tenure' name='Tenure' placeholder='Enter desired Tenure' required>
+
+                    <button type='submit'>Submit Application</button>
+                </form>
+            </div>
+
+</html>
+
+</div>
+</div>
+
+<!-- Page 5: Home Loan Information -->
+<!-- <div id="Home-Loan">
+
+    <body>
+        <div class="container">
+            <h1>Home Loan Application</h1>
+            <form>
+                <label for="full-name">Full Name</label>
+                <input type="text" id="full-name" name="full-name" placeholder="Enter your full name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="text" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+                <label for="loan-amount">Loan Amount</label>
+                <input type="number" id="loan-amount" name="loan-amount" placeholder="Enter desired loan amount"
+                    required>
+                <label for="loanTenureinyear">loanTenureinyear</label>
+                <input type="number" id="loanTenureinyear" name="loanTenureinyear"
+                    placeholder="Enter desired loanTenureinyear" required>
+
+
+
+                <label for="loan-tenure">Loan Tenure (in years)</label>
+                <select id="loan-tenure" name="loan-tenure" required>
+                    <option value="5">5 Years</option>
+                    <option value="10">10 Years</option>
+                    <option value="15">15 Years</option>
+                    <option value="20">20 Years</option>
+                </select>
+
+                <label for="Income">Annual Income</label>
+                <input type="number" id="Annual Income" name="Annual Income" placeholder="Enter your Annual Income" required>
+
+                <button type="submit">Submit Application</button>
+            </form>
+        </div>
+    </body>
+</div> -->
+
+<!-- Page 6: Personal Loan Information -->
+<div id="personal-loans">
+    <div class='container'>
+        <h1>Personal Loan Application</h1>
+        <form>
+            <label for='fullName'>Full Name</label>
+            <input type='text' id='fullName' name='fullName' required>
+
+            <label for='email'>Email Address</label>
+            <input type='email' id='email' name='email' required>
+
+            <label for='phone'>Phone Number</label>
+            <input type='tel' id='phone' name='phone' required>
+
+            <label for='loanAmount'>Loan Amount</label>
+            <input type='number' id='loanAmount' name='loanAmount' required>
+
+            <label for='loanPurpose'>Purpose of Loan</label>
+            <select id='loanPurpose' name='loanPurpose' required>
+                <option value='' disabled selected>Select a purpose</option>
+                <option value='debt_consolidation'>Debt Consolidation</option>
+                <option value='home_improvement'>Home Improvement</option>
+                <option value='medical_expenses'>Medical Expenses</option>
+                <option value='vacation'>Vacation</option>
+                <option value='other'>Other</option>
+            </select>
+
+            <label for='income'>Annual Income</label>
+            <input type='number' id='income' name='income' required>
+
+            <button type='submit'>Submit Application</button>
+        </form>
+    </div>
+</div>
+
+<!-- Page 7: Education Lonns Information -->
+<div id="educational-loans">
+    <div class="container">
+        <div class="container">
+            <h2>Apply for Educational Loan</h2>
+            <form action="#" method="POST">
+                <label for="name">Full Name</label>
+                <input type="text" id="eduname" name="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="eduphone" name="phone" required>
+
+                <label for="address">Address</label>
+                <input type="text" id="address" name="address" required>
+
+                <label for="loanAmount">Loan Amount</label>
+                <input type="number" id="loanAmount" name="loanAmount" required>
+
+                <label for="course">Course of Study</label>
+                <input type="text" id="course" name="course" required>
+
+                <label for="institution">Educational Institution</label>
+                <input type="text" id="institution" name="institution" required>
+
+                <label for="loanTenure">Loan Tenure (years)</label>
+                <select id="loanTenure" name="loanTenure" required>
+                    <option value="">Select tenure</option>
+                    <option value="1">1 year</option>
+                    <option value="2">2 years</option>
+                    <option value="3">3 years</option>
+                    <option value="4">4 years</option>
+                    <option value="5">5 years</option>
+                </select>
+
+                <label for="interestRate">Interest Rate (%)</label>
+                <input type="number" id="interestRate" name="interestRate" required>
+
+                <button type="submit">Submit Application</button>
+            </form>
+        </div>
+
+        </html>
+
+    </div>
+</div>
+
+<!-- Page 8: About Investment -->
+<div id="about-investment">
+    <div class="container">
+        <h1>About Investment</h1>
+        <p>Investment is the act of allocating resources, usually money, in order to generate income or profit. Various
+            forms of investment include stocks, bonds, real estate, and mutual funds. Choosing the right investment
+            strategy depends on the individual's financial goals and risk tolerance.</p>
+    </div>
+</div>
+
+<!-- Page 9: Feedback Form -->
+<div id="feedback-form">
+    <div class="container feedback-container">
+        <h1>Feedback Form</h1>
+        <form>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name.." required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Your email.." required>
+
+            <label for="rating">Rating</label>
+            <select id="rating" name="rating" required>
+                <option value="5">Excellent</option>
+                <option value="4">Very Good</option>
+                <option value="3">Good</option>
+                <option value="2">Fair</option>
+                <option value="1">Poor</option>
+            </select>
+
+            <label for="comments">Comments</label>
+            <textarea id="comments" name="comments" placeholder="Your comments.." style="height:200px"
+                required></textarea>
+
+            <button type="submit" class="submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+</body>
+
+</html>

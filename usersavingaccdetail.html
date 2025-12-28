@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details</title>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let getData = localStorage.getItem('userSavingAccount');
+            let userData = JSON.parse(getData);
+            console.log("getData", getData, userData);
+
+            document.getElementById('fullName').innerHTML = userData && userData != undefined ? userData.fullName : '';
+            document.getElementById('email').innerHTML = userData && userData != undefined ? userData.email : '';
+            document.getElementById('loanAmount').innerHTML = userData && userData != undefined ? userData.loanAmount : '';
+            document.getElementById('loanPurpose').innerHTML = userData && userData != undefined ? userData.loanPurpose : '';
+            document.getElementById('savingAccountNumber').innerHTML = userData && userData != undefined ? userData.savingAccountNumber : '';
+            document.getElementById('loanofInterest').innerHTML = userData && userData != undefined ? userData.loanofInterest : '';
+            document.getElementById('tenure').innerHTML = userData && userData != undefined ? userData.tenure : '';
+ 
+        })
+
+        function onLogout() {
+            localStorage.removeItem('login');
+            location.href = 'a.html'
+        }
+
+    </script>
+</head>
+
+<body>
+    Full Name : <span id="fullName"></span><br></br>
+    Email : <span id="email"></span><br></br>
+    Loan Amount : <span id="loanAmount"></span><br></br>
+    Loan Purpose : <span id="loanPurpose"></span><br></br>
+    Saving Account Number : <span id="savingAccountNumber"></span><br></br>
+    loanofInterest : <span id="loanofInterest"></span><br></br>
+    Tenure : <span id="tenure"></span><br>min 5 months, Max 2 years</br>
+
+    
+
+
+
+    <button type="Logout" onclick="onLogout()">Logout</button>
+
+
+
+
+</body>
+
+</html>
